@@ -110,6 +110,42 @@
 </head>
 <body class="h-screen flex flex-col overflow-hidden text-slate-800">
 
+    <!-- ================= SKRIN KEKUNCI LOG MASUK ================= -->
+    <div id="login-lock-screen" class="fixed inset-0 bg-gradient-to-br from-brand-900 via-brand-800 to-slate-900 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl shadow-2xl w-full max-w-md p-6 sm:p-8 space-y-6 border border-slate-200">
+            <div class="text-center space-y-2">
+                <div class="w-16 h-16 rounded-2xl bg-brand-50 border-2 border-brand-600 flex items-center justify-center mx-auto shadow-sm">
+                    <i class="fa-solid fa-lock text-2xl text-brand-700"></i>
+                </div>
+                <h2 class="font-display font-extrabold text-2xl text-slate-800">74 GREEN STATION</h2>
+                <p class="text-sm text-slate-500">Sila log masuk untuk mengakses sistem POS</p>
+            </div>
+
+            <form onsubmit="handleLockScreenLogin(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold uppercase text-slate-500 mb-1">ID Pengguna</label>
+                    <input type="text" id="lock-user-id" required autocomplete="username" placeholder="Masukkan ID Pengguna"
+                        class="w-full px-4 py-3 border border-slate-300 rounded-xl font-semibold text-slate-800 focus:ring-2 focus:ring-brand-600 outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Kata Laluan</label>
+                    <input type="password" id="lock-user-password" required autocomplete="current-password" placeholder="Masukkan Kata Laluan"
+                        class="w-full px-4 py-3 border border-slate-300 rounded-xl font-semibold text-slate-800 focus:ring-2 focus:ring-brand-600 outline-none">
+                </div>
+
+                <p id="lock-error-message" class="hidden text-xs font-bold text-rose-600 bg-rose-50 border border-rose-200 px-3 py-2 rounded-xl text-center">
+                    ID Pengguna atau Kata Laluan tidak sah.
+                </p>
+
+                <button type="submit" class="btn-touch w-full py-3.5 px-5 rounded-xl font-extrabold text-base bg-brand-600 hover:bg-brand-500 text-white shadow-lg shadow-brand-600/30 flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-right-to-bracket"></i>
+                    <span>Buka Sistem POS</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
     <!-- ================= HEADER UTAMA (74 GREEN STATION) ================= -->
     <header class="bg-gradient-to-r from-brand-900 via-brand-800 to-brand-700 text-white shadow-lg z-30 shrink-0">
         <div class="px-4 py-2.5 flex items-center justify-between gap-4">
@@ -552,42 +588,6 @@
                     </div>
                 </form>
 
-                <!-- Integrasi Pangkalan Data Berpusat: Google Sheets & Apps Script -->
-                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
-                    <div class="flex items-center justify-between border-b pb-2">
-                        <h3 class="font-bold text-lg text-brand-800 flex items-center gap-2">
-                            <i class="fa-solid fa-cloud-arrow-up text-emerald-600"></i> Sambungan Google Sheets (Cloud Sync)
-                        </h3>
-                        <span id="gs-status-badge" class="text-xs font-extrabold px-3 py-1 rounded-full bg-slate-100 text-slate-600">Tidak Disambung</span>
-                    </div>
-                    <p class="text-sm text-slate-600">Masukkan URL Web App Google Apps Script untuk menghantar rekod jualan dan menyegerakkan stok ke Google Sheets secara automatik.</p>
-
-                    <div class="space-y-3">
-                        <div>
-                            <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Google Apps Script Web App URL</label>
-                            <input type="url" id="set-gs-url" placeholder="https://script.google.com/macros/s/AKfycb.../exec" 
-                                class="w-full px-4 py-3 border border-slate-300 rounded-xl font-mono text-xs focus:ring-2 focus:ring-brand-600 outline-none">
-                        </div>
-
-                        <div class="flex items-center gap-3">
-                            <input type="checkbox" id="set-gs-autosync" class="w-5 h-5 accent-brand-700 rounded">
-                            <label for="set-gs-autosync" class="text-sm font-bold text-slate-700">Hantar rekod jualan & baki stok ke Google Sheets secara automatik selepas setiap pembayaran</label>
-                        </div>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
-                            <button type="button" onclick="saveAndTestGoogleSheet()" class="btn-touch bg-brand-700 hover:bg-brand-600 text-white py-3 px-4 rounded-xl font-bold text-sm flex items-center justify-center gap-2 shadow">
-                                <i class="fa-solid fa-plug"></i> Simpan & Uji Sambungan
-                            </button>
-                            <button type="button" onclick="syncAllToGoogleSheet()" class="btn-touch bg-emerald-600 hover:bg-emerald-500 text-white py-3 px-4 rounded-xl font-bold text-sm flex items-center justify-center gap-2 shadow">
-                                <i class="fa-solid fa-cloud-arrow-up"></i> Hantar Produk ke Sheet
-                            </button>
-                            <button type="button" onclick="pullFromGoogleSheet()" class="btn-touch bg-slate-800 hover:bg-slate-700 text-white py-3 px-4 rounded-xl font-bold text-sm flex items-center justify-center gap-2 shadow">
-                                <i class="fa-solid fa-cloud-arrow-down"></i> Tarik Data dari Sheet
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
                 <!-- Pengurusan Data: Backup, Restore & Reset -->
                 <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
                     <h3 class="font-bold text-lg text-brand-800 border-b pb-2 flex items-center gap-2">
@@ -947,6 +947,13 @@
         const DB_VERSION = 1;
         let db = null;
 
+        // Konfigurasi Kekunci Akses & Sambungan Google Sheet
+        const LOCK_CREDENTIALS = {
+            id: 'imran74',
+            password: 'imranpulau74'
+        };
+        const GOOGLE_SHEET_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbysbj6sAfPrVh6TKmV-Fbqkb7j6IBCVTioG_1GA5qHF2-72BVoXri8e0_420_djdE9wlg/exec';
+
         // Keadaan Aplikasi (Application State)
         const state = {
             products: [],
@@ -960,7 +967,9 @@
                 address: 'No. 74, Jalan Hijau Utama, Taman Green Station, Malaysia',
                 footer: 'Terima kasih kerana berbelanja di 74 Green Station!',
                 currency: 'RM',
-                logo: null
+                logo: null,
+                gsUrl: GOOGLE_SHEET_WEBHOOK_URL,
+                gsAutoSync: true
             },
             cart: [],
             selectedCategory: 'ALL',
@@ -1085,7 +1094,33 @@
         }
 
         // ==================== PERMULAAN APLIKASI ====================
+        function handleLockScreenLogin(event) {
+            event.preventDefault();
+            const enteredId = document.getElementById('lock-user-id').value.trim();
+            const enteredPassword = document.getElementById('lock-user-password').value;
+            const errorEl = document.getElementById('lock-error-message');
+
+            if (enteredId === LOCK_CREDENTIALS.id && enteredPassword === LOCK_CREDENTIALS.password) {
+                sessionStorage.setItem('74gs_unlocked', 'true');
+                errorEl.classList.add('hidden');
+                document.getElementById('login-lock-screen').classList.add('hidden');
+                showToast('Akses berjaya. Selamat datang ke 74 Green Station!', 'success');
+            } else {
+                errorEl.classList.remove('hidden');
+            }
+        }
+
+        function checkLockScreenStatus() {
+            const lockEl = document.getElementById('login-lock-screen');
+            if (sessionStorage.getItem('74gs_unlocked') === 'true') {
+                lockEl.classList.add('hidden');
+            } else {
+                lockEl.classList.remove('hidden');
+            }
+        }
+
         window.onload = async function() {
+            checkLockScreenStatus();
             startLiveClock();
             try {
                 await initDatabase();
@@ -1128,7 +1163,7 @@
             // Muatkan Tetapan
             const sets = await dbGetAll('settings');
             if (sets.length > 0) {
-                state.settings = { ...state.settings, ...sets[0] };
+                state.settings = { ...state.settings, ...sets[0], gsUrl: GOOGLE_SHEET_WEBHOOK_URL, gsAutoSync: true };
             } else {
                 await dbPut('settings', state.settings);
             }
@@ -2233,19 +2268,6 @@
             if (state.settings.logo) {
                 document.getElementById('header-logo-container').innerHTML = `<img src="${state.settings.logo}" class="w-full h-full object-cover">`;
             }
-            updateGoogleSheetBadge();
-        }
-
-        function loadSettingsToForm() {
-            document.getElementById('set-store-name').value = state.settings.name;
-            document.getElementById('set-store-tagline').value = state.settings.tagline;
-            document.getElementById('set-store-phone').value = state.settings.phone;
-            document.getElementById('set-store-currency').value = state.settings.currency;
-            document.getElementById('set-store-address').value = state.settings.address;
-            document.getElementById('set-receipt-footer').value = state.settings.footer;
-            document.getElementById('set-gs-url').value = state.settings.gsUrl || '';
-            document.getElementById('set-gs-autosync').checked = Boolean(state.settings.gsAutoSync);
-            updateGoogleSheetBadge();
         }
 
         function loadSettingsToForm() {
@@ -2286,52 +2308,13 @@
         }
 
         // ==================== INTEGRASI GOOGLE SHEETS & APPS SCRIPT ====================
-        function updateGoogleSheetBadge() {
-            const badge = document.getElementById('gs-status-badge');
-            if (!badge) return;
-            if (state.settings.gsUrl) {
-                badge.textContent = 'URL Dikonfigurasi';
-                badge.className = 'text-xs font-extrabold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800';
-            } else {
-                badge.textContent = 'Tidak Disambung';
-                badge.className = 'text-xs font-extrabold px-3 py-1 rounded-full bg-slate-100 text-slate-600';
-            }
-        }
-
-        async function saveAndTestGoogleSheet() {
-            const url = document.getElementById('set-gs-url').value.trim();
-            const autoSync = document.getElementById('set-gs-autosync').checked;
-
-            state.settings.gsUrl = url;
-            state.settings.gsAutoSync = autoSync;
-            await dbPut('settings', state.settings);
-            updateGoogleSheetBadge();
-
-            if (!url) {
-                showToast('URL Google Apps Script dikosongkan.', 'info');
-                return;
-            }
-
-            showToast('Menguji sambungan ke Google Sheet...', 'info');
-            try {
-                const res = await fetch(`${url}?action=ping`);
-                const data = await res.json();
-                if (data.status === 'success') {
-                    showToast(data.message || 'Berjaya berhubung dengan Google Sheet!', 'success');
-                } else {
-                    showToast('Respons ralat dari Apps Script: ' + data.message, 'error');
-                }
-            } catch (err) {
-                showToast('Gagal menghubungi URL. Pastikan akses Web App ditetapkan kepada "Anyone".', 'error');
-            }
-        }
-
         async function pushTransactionToGoogleSheet(tx, updatedProducts) {
-            if (!state.settings.gsUrl) return;
+            const targetUrl = state.settings.gsUrl || GOOGLE_SHEET_WEBHOOK_URL;
+            if (!targetUrl) return;
             try {
                 // Buang data gambar base64 supaya payload ringan dan pantas ke Google Sheet
                 const cleanProducts = updatedProducts.map(({ image, ...rest }) => rest);
-                await fetch(state.settings.gsUrl, {
+                await fetch(targetUrl, {
                     method: 'POST',
                     body: JSON.stringify({
                         action: 'recordTransaction',
@@ -2345,7 +2328,7 @@
         }
 
         async function syncAllToGoogleSheet() {
-            const url = document.getElementById('set-gs-url').value.trim() || state.settings.gsUrl;
+            const url = state.settings.gsUrl || GOOGLE_SHEET_WEBHOOK_URL;
             if (!url) {
                 showToast('Sila masukkan URL Web App Google Apps Script terlebih dahulu.', 'warning');
                 return;
@@ -2374,7 +2357,7 @@
         }
 
         async function pullFromGoogleSheet() {
-            const url = document.getElementById('set-gs-url').value.trim() || state.settings.gsUrl;
+            const url = state.settings.gsUrl || GOOGLE_SHEET_WEBHOOK_URL;
             if (!url) {
                 showToast('Sila masukkan URL Web App Google Apps Script terlebih dahulu.', 'warning');
                 return;
